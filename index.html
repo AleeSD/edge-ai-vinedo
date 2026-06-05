@@ -111,6 +111,10 @@ tailwind.config = {
 </head>
 <body class="bg-background text-on-surface">
 
+<<<<<<< HEAD
+=======
+<!-- TOP APP BAR -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
 <header class="flex justify-between items-center px-lg h-16 w-full z-50 bg-surface-container-lowest border-b-[0.5px] border-outline-variant/30 fixed top-0">
   <div class="flex items-center gap-md">
     <span class="material-symbols-outlined text-primary">sensors</span>
@@ -122,14 +126,25 @@ tailwind.config = {
   </div>
 </header>
 
+<<<<<<< HEAD
 <div style="padding-top:64px; padding-bottom:80px;">
 
+=======
+<!-- VIEWS -->
+<div style="padding-top:64px; padding-bottom:80px;">
+
+  <!-- ====== PIPELINE VIEW ====== -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   <div id="view-pipeline" class="view active">
     <main class="px-md max-w-2xl mx-auto py-lg">
       <header class="mb-lg">
         <h2 class="text-section-title font-medium text-on-surface mb-xs">Pipeline de Procesamiento</h2>
         <p class="text-label-sm text-on-surface-variant">Spec-Kit CECPT — 10 tareas atómicas del sistema Edge AI.</p>
+<<<<<<< HEAD
         
+=======
+        <!-- Progress global -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
         <div class="mt-md bg-surface-container-low rounded-xl p-md border-[0.5px] border-outline-variant/30">
           <div class="flex justify-between items-center mb-sm">
             <span class="text-label-sm text-on-surface-variant">Progreso total</span>
@@ -145,8 +160,15 @@ tailwind.config = {
         </div>
       </header>
 
+<<<<<<< HEAD
       <div class="space-y-sm" id="task-list"></div>
 
+=======
+      <!-- TASK LIST -->
+      <div class="space-y-sm" id="task-list"></div>
+
+      <!-- LOG PANEL -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
       <div id="log-panel" class="mt-lg hidden">
         <div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/30 rounded-xl overflow-hidden">
           <div class="flex items-center justify-between px-md py-sm border-b border-outline-variant/20">
@@ -162,6 +184,10 @@ tailwind.config = {
         </div>
       </div>
 
+<<<<<<< HEAD
+=======
+      <!-- ACTIONS -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
       <div class="mt-lg flex gap-sm flex-wrap">
         <button id="btn-run-all" onclick="runAll()" class="bg-custom-primary-btn text-white px-lg py-sm rounded-lg text-body-md flex items-center gap-xs active:scale-95 transition-all hover:opacity-90">
           <span class="material-symbols-outlined text-[20px]">play_arrow</span>
@@ -179,11 +205,19 @@ tailwind.config = {
     </main>
   </div>
 
+<<<<<<< HEAD
+=======
+  <!-- ====== RESULTS VIEW ====== -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   <div id="view-results" class="view">
     <main class="px-md md:px-lg max-w-5xl mx-auto py-lg">
       <div class="mb-lg">
         <h2 class="text-section-title font-medium mb-md">Resultados de Modelos</h2>
+<<<<<<< HEAD
         
+=======
+        <!-- Summary banner -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
         <div id="results-banner" class="bg-sky-50 border-[0.5px] border-custom-sky-border rounded-xl p-md flex items-center gap-md">
           <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center border-[0.5px] border-outline-variant/20 flex-shrink-0">
             <span class="material-symbols-outlined text-primary">analytics</span>
@@ -195,8 +229,13 @@ tailwind.config = {
         </div>
       </div>
 
+<<<<<<< HEAD
       <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl" id="model-cards">
         
+=======
+      <!-- Model comparison cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl" id="model-cards">
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
         <div class="bg-white border-[0.5px] border-outline-variant/30 rounded-xl p-md flex flex-col gap-md">
           <div class="flex justify-between items-start">
             <div>
@@ -211,7 +250,11 @@ tailwind.config = {
               <span class="font-mono text-mono-data text-on-surface" id="base-acc">—</span>
             </div>
             <div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<<<<<<< HEAD
               <div class="h-full bg-sky-400 rounded-full progress-animated" id="base-bar" style="width:0%"></div>
+=======
+              <div class="h-full bg-sky-100 rounded-full progress-animated" id="base-bar" style="width:0%"></div>
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
             </div>
             <div class="grid grid-cols-3 gap-sm pt-sm border-t border-[0.5px] border-outline-variant/10">
               <div><p class="text-label-sm text-on-surface-variant">Parámetros</p><p class="font-mono text-mono-data" id="base-params">—</p></div>
@@ -235,7 +278,11 @@ tailwind.config = {
               <span class="font-mono text-mono-data text-on-surface" id="pruned-acc">—</span>
             </div>
             <div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<<<<<<< HEAD
               <div class="h-full bg-secondary-container rounded-full progress-animated" id="pruned-bar" style="width:0%"></div>
+=======
+              <div class="h-full bg-custom-purple-border rounded-full progress-animated" id="pruned-bar" style="width:0%"></div>
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
             </div>
             <div class="grid grid-cols-3 gap-sm pt-sm border-t border-[0.5px] border-outline-variant/10">
               <div><p class="text-label-sm text-on-surface-variant">Parámetros</p><p class="font-mono text-mono-data" id="pruned-params">—</p></div>
@@ -246,10 +293,18 @@ tailwind.config = {
         </div>
       </div>
 
+<<<<<<< HEAD
       <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl">
         <div class="bg-white border-[0.5px] border-outline-variant/20 rounded-xl p-md flex flex-col h-64 overflow-hidden">
           <p class="text-label-sm text-on-surface-variant mb-md">Accuracy por época — modelo base</p>
           <div class="flex-grow flex items-end gap-[6px] px-xs h-full" id="epoch-chart">
+=======
+      <!-- Chart + insight bento -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl">
+        <div class="bg-white border-[0.5px] border-outline-variant/20 rounded-xl p-md flex flex-col h-64 overflow-hidden">
+          <p class="text-label-sm text-on-surface-variant mb-md">Accuracy por época — modelo base</p>
+          <div class="flex-grow flex items-end gap-[3px] px-xs" id="epoch-chart">
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
             <div class="text-label-sm text-on-surface-variant flex items-center justify-center w-full h-full">Ejecuta T-06 para ver la curva</div>
           </div>
         </div>
@@ -264,6 +319,10 @@ tailwind.config = {
         </div>
       </div>
 
+<<<<<<< HEAD
+=======
+      <!-- Tabla comparativa T-09 -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
       <div class="bg-white border-[0.5px] border-outline-variant/20 rounded-xl overflow-hidden mb-xl" id="compare-section">
         <div class="px-md py-sm border-b border-outline-variant/20 flex items-center gap-xs">
           <span class="material-symbols-outlined text-[16px] text-on-surface-variant">table_chart</span>
@@ -281,7 +340,11 @@ tailwind.config = {
             </thead>
             <tbody id="compare-table">
               <tr class="border-t border-outline-variant/10">
+<<<<<<< HEAD
                 <td class="px-md py-sm text-on-surface-variant font-mono text-mono-data text-center" colspan="4">— Ejecuta el pipeline completo para ver la tabla —</td>
+=======
+                <td class="px-md py-sm text-on-surface-variant font-mono text-mono-data" colspan="4">— Ejecuta el pipeline completo para ver la tabla —</td>
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
               </tr>
             </tbody>
           </table>
@@ -297,11 +360,19 @@ tailwind.config = {
     </main>
   </div>
 
+<<<<<<< HEAD
+=======
+  <!-- ====== ASSISTANT VIEW ====== -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   <div id="view-assistant" class="view">
     <main class="max-w-3xl mx-auto px-md py-lg pb-40 min-h-[calc(100vh-144px)] flex flex-col gap-lg" id="chat-canvas">
       <div class="flex justify-center">
         <span class="bg-surface-container-low text-on-surface-variant text-label-sm px-md py-xs rounded-full">Hoy</span>
       </div>
+<<<<<<< HEAD
+=======
+      <!-- Welcome message -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
       <div class="flex flex-col items-start gap-xs max-w-[85%]">
         <div class="flex items-center gap-xs mb-1">
           <div class="w-6 h-6 rounded-full bg-purple-50 border-[0.5px] border-custom-purple-border flex items-center justify-center">
@@ -313,7 +384,13 @@ tailwind.config = {
           <p class="text-body-md text-on-surface-variant leading-relaxed">Hola, soy el asistente técnico del sistema Edge AI para el viñedo de Ica. Puedo responder preguntas sobre el pipeline Spec-Kit, pruning de modelos, métricas o la arquitectura Edge AI. ¿Qué quieres saber?</p>
         </div>
       </div>
+<<<<<<< HEAD
       <div id="chat-messages"></div>
+=======
+      <!-- Messages container -->
+      <div id="chat-messages"></div>
+      <!-- Typing indicator -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
       <div id="typing-indicator" class="hidden flex items-center gap-xs ml-8">
         <div class="w-1.5 h-1.5 rounded-full bg-purple-400 dot1"></div>
         <div class="w-1.5 h-1.5 rounded-full bg-purple-400 dot2"></div>
@@ -321,8 +398,15 @@ tailwind.config = {
       </div>
     </main>
 
+<<<<<<< HEAD
     <div class="fixed left-0 right-0 z-40 bg-surface-container-lowest border-t border-outline-variant/30 px-md py-md" style="bottom:64px">
       <div class="max-w-3xl mx-auto">
+=======
+    <!-- Chat input -->
+    <div class="fixed left-0 right-0 z-40 bg-surface-container-lowest border-t border-outline-variant/30 px-md py-md" style="bottom:64px">
+      <div class="max-w-3xl mx-auto">
+        <!-- Quick prompts -->
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
         <div class="flex gap-xs flex-wrap mb-sm" id="quick-prompts">
           <button onclick="quickPrompt('¿Qué hace el pruning de magnitud?')" class="text-[11px] px-sm py-1 bg-purple-50 border-[0.5px] border-custom-purple-border text-secondary rounded-full hover:bg-white transition-colors active:scale-95">¿Qué hace el pruning?</button>
           <button onclick="quickPrompt('¿Por qué usar Edge AI en el sensor?')" class="text-[11px] px-sm py-1 bg-sky-50 border-[0.5px] border-custom-sky-border text-primary rounded-full hover:bg-white transition-colors active:scale-95">¿Por qué Edge AI?</button>
@@ -344,7 +428,14 @@ tailwind.config = {
     </div>
   </div>
 
+<<<<<<< HEAD
 </div><nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-md bg-surface-container-lowest border-t-[0.5px] border-outline-variant/30">
+=======
+</div><!-- end views -->
+
+<!-- BOTTOM NAV -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-md bg-surface-container-lowest border-t-[0.5px] border-outline-variant/30">
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   <button onclick="switchView('pipeline')" id="nav-pipeline" class="flex flex-col items-center justify-center transition-all active:scale-90 duration-200 px-md rounded-lg py-xs">
     <span class="material-symbols-outlined nav-icon">account_tree</span>
     <span class="text-label-sm nav-label">Pipeline</span>
@@ -593,14 +684,20 @@ function runStepAtIndex(idx, onDone) {
   step.status = 'running';
   renderTaskList();
   setStatus('Ejecutando ' + step.id + '…', true);
+<<<<<<< HEAD
   
+=======
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   const lines = STEP_LOGS[step.id] || [];
   const logPanel = document.getElementById('log-panel');
   const logContent = document.getElementById('log-content');
   document.getElementById('log-title').textContent = step.id + ' — ' + step.label;
   logContent.innerHTML = '';
   logPanel.classList.remove('hidden');
+<<<<<<< HEAD
   
+=======
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   let i = 0;
   function tick() {
     if (i < lines.length) {
@@ -611,7 +708,11 @@ function runStepAtIndex(idx, onDone) {
       logContent.appendChild(div);
       logContent.scrollTop = logContent.scrollHeight;
       i++;
+<<<<<<< HEAD
       setTimeout(tick, 100 + Math.random() * 80);
+=======
+      setTimeout(tick, 180 + Math.random() * 140);
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
     } else {
       step.status = 'done';
       applyStepMetrics(step.id);
@@ -633,10 +734,16 @@ function applyStepMetrics(id) {
   if (id === 'T-08') {
     APP.metrics.pruned = { accuracy: 86.30, params: 641, zeros: 320, sizeKB: 7.8 };
     refreshResults();
+<<<<<<< HEAD
     refreshCompareTable();
   }
   if (id === 'T-10') {
     if (APP.metrics.pruned) APP.metrics.pruned.sizeKB = 5.1;
+=======
+  }
+  if (id === 'T-10') {
+    APP.metrics.pruned.sizeKB = 5.1;
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
     refreshResults();
     refreshCompareTable();
   }
@@ -649,20 +756,30 @@ function runNext() {
   runStepAtIndex(idx, null);
 }
 
+<<<<<<< HEAD
 // Cambiado para correr paso por paso secuencial de forma automatica
+=======
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
 function runAll() {
   if (APP.running) return;
   if (!APP.startTime) APP.startTime = Date.now();
   const idx = APP.steps.findIndex(s => s.status !== 'done');
   if (idx === -1) return;
+<<<<<<< HEAD
   
+=======
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   function next(i) {
     if (i >= APP.steps.length) {
       APP.running = false;
       setStatus('Pipeline completo ✓', false);
       return;
     }
+<<<<<<< HEAD
     runStepAtIndex(i, () => setTimeout(() => next(i + 1), 200));
+=======
+    runStepAtIndex(i, () => setTimeout(() => next(i + 1), 300));
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   }
   next(idx);
 }
@@ -675,6 +792,7 @@ function resetPipeline() {
   document.getElementById('log-panel').classList.add('hidden');
   document.getElementById('log-content').innerHTML = '';
   renderTaskList();
+<<<<<<< HEAD
   
   // Reset visual del Bento Box de resultados
   document.getElementById('base-acc').textContent = '—';
@@ -700,6 +818,9 @@ function resetPipeline() {
       <td class="px-md py-sm text-on-surface-variant font-mono text-mono-data text-center" colspan="4">— Ejecuta el pipeline completo para ver la tabla —</td>
     </tr>`;
   
+=======
+  refreshResults();
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   setStatus('Sistema listo', false);
 }
 
@@ -707,14 +828,22 @@ function setStatus(msg, active) {
   document.getElementById('status-label').textContent = msg;
   const dot = document.getElementById('status-dot');
   dot.className = 'w-2 h-2 rounded-full border ' +
+<<<<<<< HEAD
     (active ? 'bg-sky-100 border-custom-sky-border animate-pulse' : 'bg-green-100 border-custom-green-border');
+=======
+    (active ? 'bg-sky-100 border-custom-sky-border' : 'bg-green-100 border-custom-green-border');
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
 }
 
 // ─── RESULTS ─────────────────────────────────────────────────────────────────
 function refreshResults() {
   const b = APP.metrics.base;
   const p = APP.metrics.pruned;
+<<<<<<< HEAD
   if (b && b.accuracy) {
+=======
+  if (b.accuracy) {
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
     document.getElementById('base-acc').textContent = b.accuracy.toFixed(2) + '%';
     document.getElementById('base-params').textContent = b.params;
     document.getElementById('base-zeros').textContent = b.zeros;
@@ -722,9 +851,15 @@ function refreshResults() {
     document.getElementById('base-bar').style.width = b.accuracy + '%';
     document.getElementById('base-icon').textContent = 'verified';
     document.getElementById('base-icon').className = 'material-symbols-outlined text-primary';
+<<<<<<< HEAD
     document.getElementById('avg-accuracy').textContent = 'Modelo base listo: ' + b.accuracy.toFixed(2) + '%';
   }
   if (p && p.accuracy) {
+=======
+    document.getElementById('avg-accuracy').textContent = 'Modelo base: ' + b.accuracy.toFixed(2) + '%';
+  }
+  if (p.accuracy) {
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
     document.getElementById('pruned-acc').textContent = p.accuracy.toFixed(2) + '%';
     document.getElementById('pruned-params').textContent = p.params;
     document.getElementById('pruned-zeros').textContent = p.zeros;
@@ -732,15 +867,22 @@ function refreshResults() {
     document.getElementById('pruned-bar').style.width = p.accuracy + '%';
     document.getElementById('pruned-icon').textContent = 'verified';
     document.getElementById('pruned-icon').className = 'material-symbols-outlined text-secondary';
+<<<<<<< HEAD
     
     const avg = ((b.accuracy + p.accuracy) / 2).toFixed(2);
     document.getElementById('avg-accuracy').textContent = 'Accuracy promedio del sistema: ' + avg + '%';
+=======
+    document.getElementById('pruned-card').style.borderColor = 'rgba(79,112,25,0.4)';
+    const avg = ((b.accuracy + p.accuracy) / 2).toFixed(2);
+    document.getElementById('avg-accuracy').textContent = 'Accuracy promedio: ' + avg + '%';
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   }
 }
 
 function refreshCompareTable() {
   const b = APP.metrics.base;
   const p = APP.metrics.pruned;
+<<<<<<< HEAD
   if (!b || !b.accuracy || !p || !p.accuracy) return;
   
   const rows = [
@@ -751,6 +893,16 @@ function refreshCompareTable() {
     ['Sparsity real', '0%', '49.92%', '<span class="text-emerald-600 font-medium">+49.92 pp</span>'],
   ];
   
+=======
+  if (!b.accuracy || !p.accuracy) return;
+  const rows = [
+    ['Accuracy (%)', b.accuracy.toFixed(2)+'%', p.accuracy.toFixed(2)+'%', `<span class="text-amber-600">−${(b.accuracy-p.accuracy).toFixed(2)} pp</span>`],
+    ['Total parámetros', b.params, p.params, '<span class="text-on-surface-variant">igual</span>'],
+    ['Pesos en cero', b.zeros, p.zeros, `<span class="text-tertiary">+${p.zeros}</span>`],
+    ['Tamaño (KB)', b.sizeKB+' KB', p.sizeKB+' KB', `<span class="text-tertiary">−${((1-p.sizeKB/14.2)*100).toFixed(1)}%</span>`],
+    ['Sparsity real', '0%', '49.92%', '<span class="text-tertiary">+49.92 pp</span>'],
+  ];
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   document.getElementById('compare-table').innerHTML = rows.map(r => `
     <tr class="border-t border-outline-variant/10 hover:bg-surface-container-low transition-colors">
       <td class="px-md py-sm text-on-surface-variant text-body-md">${r[0]}</td>
@@ -766,10 +918,16 @@ function drawEpochChart() {
   chart.innerHTML = EPOCH_ACC.map((v, i) => {
     const h = Math.round((v / max) * 100);
     const label = 'E' + ((i+1)*5);
+<<<<<<< HEAD
     return `
     <div class="flex flex-col items-center gap-[2px] flex-1 h-full justify-end">
       <span class="font-mono text-[9px] text-primary">${(v*100).toFixed(0)}%</span>
       <div class="w-full rounded-t-sm bg-primary/40 hover:bg-primary/70 transition-all progress-animated" style="height:${h}%"></div>
+=======
+    return `<div class="flex flex-col items-center gap-[2px] flex-1">
+      <span class="font-mono text-[9px] text-primary">${(v*100).toFixed(0)}%</span>
+      <div class="w-full rounded-t-sm bg-primary/30 hover:bg-primary/60 transition-colors" style="height:${h}%"></div>
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
       <span class="font-mono text-[9px] text-on-surface-variant">${label}</span>
     </div>`;
   }).join('');
@@ -778,16 +936,25 @@ function drawEpochChart() {
 function exportReport() {
   const b = APP.metrics.base;
   const p = APP.metrics.pruned;
+<<<<<<< HEAD
   if (!b || !b.accuracy) { alert('Ejecuta el pipeline primero para generar métricas.'); return; }
   
+=======
+  if (!b.accuracy) { alert('Ejecuta el pipeline primero para generar métricas.'); return; }
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   const csv = [
     'Metrica,Modelo Base,Modelo Podado,Delta',
     `Accuracy (%),${b.accuracy},${p.accuracy || ''},${p.accuracy ? (b.accuracy-p.accuracy).toFixed(2) : ''}`,
     `Total Params,${b.params},${p.params || ''},0`,
     `Params en Cero,${b.zeros},${p.zeros || ''},${p.zeros || ''}`,
+<<<<<<< HEAD
     `Tamano KB,${b.sizeKB},${p.sizeKB || ''},${p.sizeKB ? (b.sizeKB-p.sizeKB).toFixed(1) : ''}`,
   ].join('\n');
   
+=======
+    `Tamano KB,${b.sizeKB},${p.sizeKB || ''},${p.sizeKB ? (14.2-p.sizeKB).toFixed(1) : ''}`,
+  ].join('\n');
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   const blob = new Blob([csv], { type: 'text/csv' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -795,18 +962,30 @@ function exportReport() {
   a.click();
 }
 
+<<<<<<< HEAD
 // ─── ASSISTANT ────────────────────────────────────────────────────────────────
+=======
+// ─── ASSISTANT (API) ──────────────────────────────────────────────────────────
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
 function buildSystem() {
   const b = APP.metrics.base;
   const p = APP.metrics.pruned;
   const done = APP.steps.filter(s=>s.status==='done').map(s=>s.id).join(', ') || 'ninguna';
   return `Eres el asistente técnico del sistema Edge AI para el viñedo de Ica (empresa RHSOFTTech).
 Metodología Spec-Kit CECPT. 10 tareas: T-01 ENV, T-02 DATA, T-03 LABEL, T-04 WINDOW, T-05 SCALE, T-06 MODEL, T-07 PRUNE, T-08 STRIP, T-09 COMPARE, T-10 TFLITE.
+<<<<<<< HEAD
 Dataset: DailyDelhiClimateTrain.csv. WINDOW_SIZE=4, PRUNING_SPARSITY=0.50.
 Tareas completadas: ${done}.
 Métricas modelo base: accuracy=${b.accuracy||'N/A'}%, params=${b.params||'N/A'}, sizeKB=${b.sizeKB||'N/A'}.
 Métricas modelo podado: accuracy=${p.accuracy||'N/A'}%, params=${p.params||'N/A'}, zeros=${p.zeros||'N/A'}, sizeKB=${p.sizeKB||'N/A'}.
 Responde SIEMPRE en español de manera técnica pero clara. Máximo 120 palabras.`;
+=======
+Dataset: DailyDelhiClimateTrain.csv (meantemp, humidity). WINDOW_SIZE=4, PRUNING_SPARSITY=0.50.
+Tareas completadas: ${done}.
+Métricas modelo base: accuracy=${b.accuracy||'N/A'}%, params=${b.params||'N/A'}, sizeKB=${b.sizeKB||'N/A'}.
+Métricas modelo podado: accuracy=${p.accuracy||'N/A'}%, params=${p.params||'N/A'}, zeros=${p.zeros||'N/A'}, sizeKB=${p.sizeKB||'N/A'}.
+Responde SIEMPRE en español. Sé técnico pero claro. Máximo 120 palabras.`;
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
 }
 
 function quickPrompt(text) {
@@ -823,7 +1002,10 @@ async function sendChat() {
   appendMessage('user', text);
   showTyping(true);
   APP.chatHistory.push({ role: 'user', content: text });
+<<<<<<< HEAD
   
+=======
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   try {
     const resp = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -842,7 +1024,11 @@ async function sendChat() {
     appendMessage('assistant', reply);
   } catch(e) {
     showTyping(false);
+<<<<<<< HEAD
     appendMessage('assistant', 'Error de conexión. El servidor local responde simuladamente si no hay API Key configurada.');
+=======
+    appendMessage('assistant', 'Error de conexión. Verifica que el sistema tiene acceso a internet.');
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   }
 }
 
@@ -850,12 +1036,19 @@ function appendMessage(role, text) {
   const container = document.getElementById('chat-messages');
   const div = document.createElement('div');
   div.className = 'chat-msg-in flex flex-col gap-xs mb-lg ' + (role === 'user' ? 'items-end ml-auto max-w-[85%]' : 'items-start max-w-[85%]');
+<<<<<<< HEAD
   
+=======
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
   if (role === 'assistant') {
     div.innerHTML = `
       <div class="flex items-center gap-xs mb-1">
         <div class="w-6 h-6 rounded-full bg-purple-50 border-[0.5px] border-custom-purple-border flex items-center justify-center">
+<<<<<<< HEAD
           <span class="material-symbols-outlined text-[14px] text-purple-400" style="font-variation-settings:'FILL' 1 animate-pulse">smart_toy</span>
+=======
+          <span class="material-symbols-outlined text-[14px] text-purple-400" style="font-variation-settings:'FILL' 1">smart_toy</span>
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
         </div>
         <span class="text-label-sm text-on-surface-variant">Edge AI Assistant</span>
       </div>
@@ -881,9 +1074,17 @@ function showTyping(show) {
   }
 }
 
+<<<<<<< HEAD
 // ─── INIT ────────────────────────────────────────────────────────────────────
+=======
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
 switchView('pipeline');
 renderTaskList();
 </script>
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> fe8d28f31a7a5fc4e918a0293f9f0a465a510ee2
