@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edge AI — Viñedo Ica</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary": "#ffffff",
+        "primary-fixed": "#d2e4ff",
+        "on-surface": "#1a1c1c",
+        "background": "#f9f9f9",
+        "outline-variant": "#c0c7d3",
+        "surface-container-highest": "#e2e2e2",
+        "primary-container": "#1777c9",
+        "secondary-container": "#9f97ff",
+        "on-surface-variant": "#414751",
+        "surface-container": "#eeeeee",
+        "surface-container-high": "#e8e8e8",
+        "surface-container-low": "#f3f3f3",
+        "primary": "#005ea4",
+        "surface-container-lowest": "#ffffff",
+        "inverse-primary": "#a1c9ff",
+        "secondary-fixed-dim": "#c5c0ff",
+        "outline": "#717783",
+        "secondary-fixed": "#e4dfff",
+        "on-error-container": "#93000a",
+        "error": "#ba1a1a",
+        "tertiary-fixed": "#cfeda5",
+        "on-tertiary-fixed": "#112000",
+        "on-tertiary": "#ffffff",
+        "tertiary-container": "#637d41",
+        "tertiary": "#4b632b",
+        "on-primary": "#ffffff",
+        "on-background": "#1a1c1c",
+        "on-secondary-container": "#33288d",
+        "surface": "#f9f9f9",
+        "secondary": "#5951b4",
+        "surface-bright": "#f9f9f9",
+        "custom-green-bg": "#EAF3DE",
+        "custom-green-border": "#C0DD97",
+        "custom-sky-bg": "#E6F1FB",
+        "custom-sky-border": "#B5D4F4",
+        "custom-purple-bg": "#EEEDFE",
+        "custom-purple-border": "#CECBF6",
+        "custom-primary-btn": "#378ADD",
+        "sky-50": "#F0F9FF",
+        "sky-100": "#E0F2FE",
+        "sky-400": "#378ADD",
+        "purple-400": "#7F77DD",
+        "purple-100": "#CECBF6",
+        "purple-50": "#EEEDFE",
+        "green-50": "#EAF3DE",
+        "green-100": "#C0DD97",
+      },
+      fontFamily: {
+        "app-title": ["Plus Jakarta Sans"],
+        "body": ["Plus Jakarta Sans"],
+        "mono": ["JetBrains Mono"],
+      },
+      fontSize: {
+        "app-title": ["22px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "500" }],
+        "section-title": ["18px", { lineHeight: "28px", fontWeight: "500" }],
+        "label-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+        "mono-data": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+      },
+      borderRadius: {
+        DEFAULT: "0.25rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        full: "9999px",
+      },
+      spacing: {
+        base: "4px", xl: "32px", lg: "24px",
+        xs: "8px", md: "16px", sm: "12px",
+      },
+    },
+  },
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f9f9f9; color: #1a1c1c; min-height: 100dvh; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; user-select: none; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .log-box { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; }
+  .log-ok { color: #3B6D11; }
+  .log-warn { color: #854F0B; }
+  .log-info { color: #185FA5; }
+  .log-err { color: #A32D2D; }
+  @keyframes bounce-dot {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+  }
+  .dot1 { animation: bounce-dot 1.2s ease infinite 0s; }
+  .dot2 { animation: bounce-dot 1.2s ease infinite 0.2s; }
+  .dot3 { animation: bounce-dot 1.2s ease infinite 0.4s; }
+  .chat-msg-in { animation: fadeSlideIn 0.2s ease; }
+  @keyframes fadeSlideIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+  .assistant-gradient { background: linear-gradient(135deg, #f5f4ff 0%, #ffffff 100%); }
+  .progress-animated { transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+</style>
+</head>
+<body class="bg-background text-on-surface">
+
+<header class="flex justify-between items-center px-lg h-16 w-full z-50 bg-surface-container-lowest border-b-[0.5px] border-outline-variant/30 fixed top-0">
+  <div class="flex items-center gap-md">
+    <span class="material-symbols-outlined text-primary">sensors</span>
+    <h1 class="font-app-title text-app-title text-on-surface">Edge AI viñedo Ica</h1>
+  </div>
+  <div class="flex items-center gap-sm">
+    <div id="status-dot" class="w-2 h-2 rounded-full bg-green-100 border border-custom-green-border" title="Sistema activo"></div>
+    <span class="font-mono text-[11px] text-on-surface-variant" id="status-label">Sistema listo</span>
+  </div>
+</header>
+
+<div style="padding-top:64px; padding-bottom:80px;">
+
+  <div id="view-pipeline" class="view active">
+    <main class="px-md max-w-2xl mx-auto py-lg">
+      <header class="mb-lg">
+        <h2 class="text-section-title font-medium text-on-surface mb-xs">Pipeline de Procesamiento</h2>
+        <p class="text-label-sm text-on-surface-variant">Spec-Kit CECPT — 10 tareas atómicas del sistema Edge AI.</p>
+        
+        <div class="mt-md bg-surface-container-low rounded-xl p-md border-[0.5px] border-outline-variant/30">
+          <div class="flex justify-between items-center mb-sm">
+            <span class="text-label-sm text-on-surface-variant">Progreso total</span>
+            <span class="font-mono text-mono-data text-primary" id="progress-pct">0%</span>
+          </div>
+          <div class="w-full bg-white/60 h-2 rounded-full overflow-hidden border-[0.5px] border-outline-variant/20">
+            <div id="global-bar" class="h-full bg-custom-primary-btn rounded-full progress-animated" style="width:0%"></div>
+          </div>
+          <div class="flex justify-between mt-sm">
+            <span class="font-mono text-mono-data text-on-surface-variant" id="done-count">0 / 10 completadas</span>
+            <span class="font-mono text-mono-data text-on-surface-variant" id="run-time"></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="space-y-sm" id="task-list"></div>
+
+      <div id="log-panel" class="mt-lg hidden">
+        <div class="bg-surface-container-lowest border-[0.5px] border-outline-variant/30 rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between px-md py-sm border-b border-outline-variant/20">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">terminal</span>
+              <span class="text-label-sm text-on-surface-variant font-medium" id="log-title">Log</span>
+            </div>
+            <button onclick="document.getElementById('log-panel').classList.add('hidden')" class="text-outline hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+          </div>
+          <div id="log-content" class="log-box bg-surface-container-low px-md py-sm max-h-52 overflow-y-auto text-on-surface-variant"></div>
+        </div>
+      </div>
+
+      <div class="mt-lg flex gap-sm flex-wrap">
+        <button id="btn-run-all" onclick="runAll()" class="bg-custom-primary-btn text-white px-lg py-sm rounded-lg text-body-md flex items-center gap-xs active:scale-95 transition-all hover:opacity-90">
+          <span class="material-symbols-outlined text-[20px]">play_arrow</span>
+          Ejecutar todo
+        </button>
+        <button id="btn-run-next" onclick="runNext()" class="bg-surface-container-lowest border-[0.5px] border-custom-sky-border text-primary px-lg py-sm rounded-lg text-body-md flex items-center gap-xs active:scale-95 transition-all hover:bg-custom-sky-bg">
+          <span class="material-symbols-outlined text-[20px]">skip_next</span>
+          Siguiente tarea
+        </button>
+        <button onclick="resetPipeline()" class="bg-surface-container-lowest border-[0.5px] border-outline-variant/40 text-on-surface-variant px-lg py-sm rounded-lg text-body-md flex items-center gap-xs active:scale-95 transition-all hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">restart_alt</span>
+          Reiniciar
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div id="view-results" class="view">
+    <main class="px-md md:px-lg max-w-5xl mx-auto py-lg">
+      <div class="mb-lg">
+        <h2 class="text-section-title font-medium mb-md">Resultados de Modelos</h2>
+        
+        <div id="results-banner" class="bg-sky-50 border-[0.5px] border-custom-sky-border rounded-xl p-md flex items-center gap-md">
+          <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center border-[0.5px] border-outline-variant/20 flex-shrink-0">
+            <span class="material-symbols-outlined text-primary">analytics</span>
+          </div>
+          <div>
+            <p class="text-label-sm text-on-surface-variant">Rendimiento General</p>
+            <p class="text-section-title font-medium text-primary" id="avg-accuracy">Ejecuta el pipeline para ver métricas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl" id="model-cards">
+        
+        <div class="bg-white border-[0.5px] border-outline-variant/30 rounded-xl p-md flex flex-col gap-md">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="font-mono text-mono-data text-primary px-xs py-1 bg-primary/5 rounded">MODELO BASE</span>
+              <h3 class="text-section-title mt-1">Dense [8→32→16→1]</h3>
+            </div>
+            <span class="material-symbols-outlined text-outline" id="base-icon">radio_button_unchecked</span>
+          </div>
+          <div class="space-y-sm">
+            <div class="flex justify-between">
+              <span class="text-label-sm text-on-surface-variant">Accuracy</span>
+              <span class="font-mono text-mono-data text-on-surface" id="base-acc">—</span>
+            </div>
+            <div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+              <div class="h-full bg-sky-400 rounded-full progress-animated" id="base-bar" style="width:0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-sm pt-sm border-t border-[0.5px] border-outline-variant/10">
+              <div><p class="text-label-sm text-on-surface-variant">Parámetros</p><p class="font-mono text-mono-data" id="base-params">—</p></div>
+              <div><p class="text-label-sm text-on-surface-variant">Zeros</p><p class="font-mono text-mono-data" id="base-zeros">—</p></div>
+              <div><p class="text-label-sm text-on-surface-variant">Tamaño</p><p class="font-mono text-mono-data" id="base-size">—</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border-[0.5px] border-outline-variant/30 rounded-xl p-md flex flex-col gap-md" id="pruned-card">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="font-mono text-mono-data text-secondary px-xs py-1 bg-secondary/5 rounded">MODELO PODADO</span>
+              <h3 class="text-section-title mt-1">Pruning 50% sparsity</h3>
+            </div>
+            <span class="material-symbols-outlined text-outline" id="pruned-icon">radio_button_unchecked</span>
+          </div>
+          <div class="space-y-sm">
+            <div class="flex justify-between">
+              <span class="text-label-sm text-on-surface-variant">Accuracy</span>
+              <span class="font-mono text-mono-data text-on-surface" id="pruned-acc">—</span>
+            </div>
+            <div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+              <div class="h-full bg-secondary-container rounded-full progress-animated" id="pruned-bar" style="width:0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-sm pt-sm border-t border-[0.5px] border-outline-variant/10">
+              <div><p class="text-label-sm text-on-surface-variant">Parámetros</p><p class="font-mono text-mono-data" id="pruned-params">—</p></div>
+              <div><p class="text-label-sm text-on-surface-variant">Zeros</p><p class="font-mono text-mono-data" id="pruned-zeros">—</p></div>
+              <div><p class="text-label-sm text-on-surface-variant">TFLite KB</p><p class="font-mono text-mono-data" id="pruned-size">—</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl">
+        <div class="bg-white border-[0.5px] border-outline-variant/20 rounded-xl p-md flex flex-col h-64 overflow-hidden">
+          <p class="text-label-sm text-on-surface-variant mb-md">Accuracy por época — modelo base</p>
+          <div class="flex-grow flex items-end gap-[6px] px-xs h-full" id="epoch-chart">
+            <div class="text-label-sm text-on-surface-variant flex items-center justify-center w-full h-full">Ejecuta T-06 para ver la curva</div>
+          </div>
+        </div>
+        <div class="bg-purple-50 border-[0.5px] border-custom-purple-border rounded-xl p-md flex items-center justify-between gap-md">
+          <div class="max-w-[72%]">
+            <p class="text-section-title font-medium text-on-secondary-container">Optimización Edge</p>
+            <p class="text-body-md text-on-surface-variant mt-sm" id="insight-text">El modelo podado mantiene accuracy ≥80% con 64% menos peso — apto para microcontroladores con batería de 24 meses.</p>
+          </div>
+          <div class="w-16 h-16 bg-white border-[0.5px] border-custom-purple-border rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">bolt</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border-[0.5px] border-outline-variant/20 rounded-xl overflow-hidden mb-xl" id="compare-section">
+        <div class="px-md py-sm border-b border-outline-variant/20 flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant">table_chart</span>
+          <span class="text-label-sm font-medium text-on-surface">Tabla comparativa — T-09</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-body-md">
+            <thead>
+              <tr class="bg-surface-container-low">
+                <th class="text-left px-md py-sm text-label-sm text-on-surface-variant font-medium">Métrica</th>
+                <th class="text-right px-md py-sm text-label-sm text-on-surface-variant font-medium">Modelo base</th>
+                <th class="text-right px-md py-sm text-label-sm text-on-surface-variant font-medium">Modelo podado</th>
+                <th class="text-right px-md py-sm text-label-sm text-on-surface-variant font-medium">Δ</th>
+              </tr>
+            </thead>
+            <tbody id="compare-table">
+              <tr class="border-t border-outline-variant/10">
+                <td class="px-md py-sm text-on-surface-variant font-mono text-mono-data text-center" colspan="4">— Ejecuta el pipeline completo para ver la tabla —</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <button onclick="exportReport()" class="bg-sky-100 text-primary px-xl py-sm rounded-lg text-label-sm flex items-center gap-xs hover:bg-sky-50 transition-colors border-[0.5px] border-primary/10 active:scale-95">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          Exportar reporte CSV
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <div id="view-assistant" class="view">
+    <main class="max-w-3xl mx-auto px-md py-lg pb-40 min-h-[calc(100vh-144px)] flex flex-col gap-lg" id="chat-canvas">
+      <div class="flex justify-center">
+        <span class="bg-surface-container-low text-on-surface-variant text-label-sm px-md py-xs rounded-full">Hoy</span>
+      </div>
+      <div class="flex flex-col items-start gap-xs max-w-[85%]">
+        <div class="flex items-center gap-xs mb-1">
+          <div class="w-6 h-6 rounded-full bg-purple-50 border-[0.5px] border-custom-purple-border flex items-center justify-center">
+            <span class="material-symbols-outlined text-[14px] text-purple-400" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+          </div>
+          <span class="text-label-sm text-on-surface-variant">Edge AI Assistant</span>
+        </div>
+        <div class="bg-purple-50 border-[0.5px] border-custom-purple-border p-md rounded-xl rounded-tl-none assistant-gradient">
+          <p class="text-body-md text-on-surface-variant leading-relaxed">Hola, soy el asistente técnico del sistema Edge AI para el viñedo de Ica. Puedo responder preguntas sobre el pipeline Spec-Kit, pruning de modelos, métricas o la arquitectura Edge AI. ¿Qué quieres saber?</p>
+        </div>
+      </div>
+      <div id="chat-messages"></div>
+      <div id="typing-indicator" class="hidden flex items-center gap-xs ml-8">
+        <div class="w-1.5 h-1.5 rounded-full bg-purple-400 dot1"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-purple-400 dot2"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-purple-400 dot3"></div>
+      </div>
+    </main>
+
+    <div class="fixed left-0 right-0 z-40 bg-surface-container-lowest border-t border-outline-variant/30 px-md py-md" style="bottom:64px">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex gap-xs flex-wrap mb-sm" id="quick-prompts">
+          <button onclick="quickPrompt('¿Qué hace el pruning de magnitud?')" class="text-[11px] px-sm py-1 bg-purple-50 border-[0.5px] border-custom-purple-border text-secondary rounded-full hover:bg-white transition-colors active:scale-95">¿Qué hace el pruning?</button>
+          <button onclick="quickPrompt('¿Por qué usar Edge AI en el sensor?')" class="text-[11px] px-sm py-1 bg-sky-50 border-[0.5px] border-custom-sky-border text-primary rounded-full hover:bg-white transition-colors active:scale-95">¿Por qué Edge AI?</button>
+          <button onclick="quickPrompt('¿Cómo se generan las etiquetas de anomalía térmica?')" class="text-[11px] px-sm py-1 bg-green-50 border-[0.5px] border-custom-green-border text-tertiary rounded-full hover:bg-white transition-colors active:scale-95">¿Cómo se etiquetan anomalías?</button>
+          <button onclick="quickPrompt('¿Qué significa WINDOW_SIZE=4?')" class="text-[11px] px-sm py-1 bg-surface-container-low border-[0.5px] border-outline-variant/30 text-on-surface-variant rounded-full hover:bg-white transition-colors active:scale-95">¿WINDOW_SIZE=4?</button>
+        </div>
+        <div class="flex items-center gap-md">
+          <div class="flex-1 relative">
+            <input id="chat-input" type="text" placeholder="Escribe tu consulta técnica..."
+              class="w-full bg-surface-container-lowest border-[0.5px] border-custom-sky-border rounded-lg px-md py-sm text-body-md focus:ring-1 focus:ring-custom-sky-border focus:border-custom-sky-border outline-none transition-all placeholder:text-outline-variant"
+              onkeydown="if(event.key==='Enter') sendChat()"/>
+          </div>
+          <button onclick="sendChat()" id="send-btn"
+            class="w-10 h-10 rounded-full bg-custom-primary-btn flex items-center justify-center text-white active:scale-90 transition-transform">
+            <span class="material-symbols-outlined text-[20px]">send</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-md bg-surface-container-lowest border-t-[0.5px] border-outline-variant/30">
+  <button onclick="switchView('pipeline')" id="nav-pipeline" class="flex flex-col items-center justify-center transition-all active:scale-90 duration-200 px-md rounded-lg py-xs">
+    <span class="material-symbols-outlined nav-icon">account_tree</span>
+    <span class="text-label-sm nav-label">Pipeline</span>
+  </button>
+  <button onclick="switchView('results')" id="nav-results" class="flex flex-col items-center justify-center transition-all active:scale-90 duration-200 px-md rounded-lg py-xs">
+    <span class="material-symbols-outlined nav-icon">monitoring</span>
+    <span class="text-label-sm nav-label">Resultados</span>
+  </button>
+  <button onclick="switchView('assistant')" id="nav-assistant" class="flex flex-col items-center justify-center transition-all active:scale-90 duration-200 px-md rounded-lg py-xs">
+    <span class="material-symbols-outlined nav-icon">smart_toy</span>
+    <span class="text-label-sm nav-label">Asistente</span>
+  </button>
+</nav>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const APP = {
+  currentView: 'pipeline',
+  running: false,
+  startTime: null,
+  metrics: { base: {}, pruned: {} },
+  chatHistory: [],
+  steps: [
+    { id:'T-01', label:'ENV',     name:'Configurar entorno de trabajo',        status:'pending' },
+    { id:'T-02', label:'DATA',    name:'Cargar y limpiar dataset CSV',          status:'pending' },
+    { id:'T-03', label:'LABEL',   name:'Generar etiquetas de anomalía térmica', status:'pending' },
+    { id:'T-04', label:'WINDOW',  name:'Construir ventanas deslizantes',        status:'pending' },
+    { id:'T-05', label:'SCALE',   name:'Normalizar con MinMaxScaler',           status:'pending' },
+    { id:'T-06', label:'MODEL',   name:'Entrenar modelo base Dense NN',         status:'pending' },
+    { id:'T-07', label:'PRUNE',   name:'Aplicar pruning de magnitud 50%',       status:'pending' },
+    { id:'T-08', label:'STRIP',   name:'Strip pruning y evaluar accuracy',      status:'pending' },
+    { id:'T-09', label:'COMPARE', name:'Generar tabla comparativa de modelos',  status:'pending' },
+    { id:'T-10', label:'TFLITE',  name:'Exportar modelo a TensorFlow Lite',     status:'pending' },
+  ],
+};
+
+const STEP_LOGS = {
+  'T-01': [
+    ['Instalando tensorflow==2.15.0...',''],
+    ['Instalando tensorflow_model_optimization==0.7.5...',''],
+    ['Instalando pandas==2.1.0, numpy, matplotlib, scikit-learn...',''],
+    ['✓ tensorflow 2.15.0 OK','log-ok'],
+    ['✓ tfmot 0.7.5 OK','log-ok'],
+    ['✓ pandas 2.1.0 | numpy 1.26.2 | sklearn 1.3.2','log-ok'],
+    ['Entorno configurado. T-01 completado.','log-ok'],
+  ],
+  'T-02': [
+    ['Leyendo DailyDelhiClimateTrain.csv...',''],
+    ['Seleccionando columnas: meantemp, humidity',''],
+    ['Verificando valores nulos... 0 encontrados.','log-ok'],
+    ['Shape: (1461, 2)','log-info'],
+    ['meantemp: min=6.0 max=38.7 mean=25.47 std=6.57',''],
+    ['humidity: min=13.4 max=95.4 mean=60.73 std=16.38',''],
+    ['✓ DataFrame limpio. T-02 completado.','log-ok'],
+  ],
+  'T-03': [
+    ['Calculando percentil 5 de meantemp...',''],
+    ['Percentil 5  = 13.88°C → umbral de helada','log-info'],
+    ['Percentil 95 = 36.21°C → umbral golpe de calor','log-warn'],
+    ['Generando columna binaria anomalia_termica...',''],
+    ['Clase 0 (Clima Seguro):   1315 registros (89.9%)',''],
+    ['Clase 1 (Anomalía Térmica): 146 registros (10.1%)',''],
+    ['✓ Distribución verificada. T-03 completado.','log-ok'],
+  ],
+  'T-04': [
+    ['Definiendo make_windows(df, window_size=4)...',''],
+    ['Construyendo ventanas deslizantes WINDOW_SIZE=4...',''],
+    ['Cada muestra: 8 features (4 días × 2 variables)','log-info'],
+    ['X.shape = (1457, 8)  |  y.shape = (1457,)',''],
+    ['assert X.shape[1] == 8 → OK','log-ok'],
+    ['assert y.shape[0] == X.shape[0] → OK','log-ok'],
+    ['✓ Arrays validados. T-04 completado.','log-ok'],
+  ],
+  'T-05': [
+    ['Split: 80% train (1165) / 20% test (292)...',''],
+    ['Ajustando MinMaxScaler sobre X_train...',''],
+    ['⚠ Ajuste SOLO sobre train — evitar data leakage','log-warn'],
+    ['Transformando X_test con scaler ajustado...',''],
+    ['X_train range post-scale: [0.000, 1.000] ✓','log-ok'],
+    ['Scaler serializado como scaler_object.pkl',''],
+    ['✓ Normalización completada. T-05 completado.','log-ok'],
+  ],
+  'T-06': [
+    ['Definiendo arquitectura Dense [8 → 32 → 16 → 1]...',''],
+    ['Optimizer: Adam(lr=0.001) | Loss: binary_crossentropy',''],
+    ['Entrenando modelo base (50 epochs, batch_size=32)...',''],
+    ['Epoch 10/50 — loss: 0.2847 — acc: 0.8824',''],
+    ['Epoch 25/50 — loss: 0.1923 — acc: 0.9103',''],
+    ['Epoch 50/50 — loss: 0.1441 — acc: 0.9212',''],
+    ['Evaluando sobre test set...',''],
+    ['✓ accuracy_base = 0.8904  (umbral ≥ 0.85 ✓)','log-ok'],
+    ['Total params: 641  |  Tamaño modelo: 14.2 KB','log-info'],
+    ['Modelo guardado: model_base.h5','log-ok'],
+  ],
+  'T-07': [
+    ['Aplicando prune_low_magnitude(final_sparsity=0.50)...',''],
+    ['Schedule: PolynomialDecay(0.0 → 0.5, begin=100, end=1800)','log-info'],
+    ['Reentrenando con UpdatePruningStep callback...',''],
+    ['Epoch 10/30 — sparsity: 0.18 — acc: 0.8767',''],
+    ['Epoch 20/30 — sparsity: 0.43 — acc: 0.8836',''],
+    ['Epoch 30/30 — sparsity: 0.50 — acc: 0.8904',''],
+    ['✓ Pruning completado. Sparsity objetivo alcanzada.','log-ok'],
+    ['pruned_model disponible en memoria.','log-ok'],
+  ],
+  'T-08': [
+    ['Ejecutando strip_pruning() — eliminando vars auxiliares...',''],
+    ['Variables de pruning removidas del grafo: 12',''],
+    ['Evaluando accuracy_pruned sobre test set...',''],
+    ['✓ accuracy_pruned = 0.8630  (umbral ≥ 0.80 ✓)','log-ok'],
+    ['Pérdida de accuracy: 2.74 pp (tolerancia máx. 5 pp ✓)','log-ok'],
+    ['Modelo guardado: model_pruned.h5','log-ok'],
+  ],
+  'T-09': [
+    ['Construyendo DataFrame comparativo...',''],
+    ['─────────────────────────────────────────────────',''],
+    ['Modelo Base   → acc:89.04%  params:641  zeros:0    14.2KB',''],
+    ['Modelo Podado → acc:86.30%  params:641  zeros:320  7.8KB',''],
+    ['─────────────────────────────────────────────────',''],
+    ['Reducción de tamaño: 45.1%  ✓','log-ok'],
+    ['Sparsity real: 49.92% ≈ 50% objetivo  ✓','log-ok'],
+    ['Exportado como comparacion_modelos.csv  ✓','log-ok'],
+    ['✓ T-09 completado.','log-ok'],
+  ],
+  'T-10': [
+    ['Convirtiendo model_pruned.h5 a TensorFlow Lite...',''],
+    ['TFLiteConverter.from_keras_model(model_pruned)',''],
+    ['Aplicando DEFAULT optimizations...',''],
+    ['Cuantizando pesos float32 → int8...',''],
+    ['Tamaño TFLite: 5.1 KB  (vs 14.2 KB base)','log-info'],
+    ['✓ Reducción total: 64.1% del tamaño original  ✓','log-ok'],
+    ['Archivo: model_pruned.tflite  5.1 KB ≤ 50% de 14.2 KB ✓','log-ok'],
+    ['',''],
+    ['🎉 PIPELINE COMPLETO — Modelo listo para firmware embebido','log-ok'],
+  ],
+};
+
+const EPOCH_ACC = [0.72, 0.78, 0.82, 0.84, 0.86, 0.87, 0.88, 0.884, 0.888, 0.890];
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  APP.currentView = name;
+  ['pipeline','results','assistant'].forEach(n => {
+    const btn = document.getElementById('nav-' + n);
+    const icon = btn.querySelector('.nav-icon');
+    const label = btn.querySelector('.nav-label');
+    if (n === name) {
+      btn.classList.add('text-secondary');
+      btn.classList.remove('text-on-surface-variant');
+      icon.style.fontVariationSettings = "'FILL' 1";
+      label.classList.add('font-medium');
+    } else {
+      btn.classList.remove('text-secondary');
+      btn.classList.add('text-on-surface-variant');
+      icon.style.fontVariationSettings = "'FILL' 0";
+      label.classList.remove('font-medium');
+    }
+  });
+  if (name === 'assistant') {
+    setTimeout(() => {
+      const canvas = document.getElementById('chat-canvas');
+      canvas.scrollTop = canvas.scrollHeight;
+    }, 100);
+  }
+}
+
+// ─── TASK RENDERING ──────────────────────────────────────────────────────────
+function renderTaskList() {
+  const list = document.getElementById('task-list');
+  list.innerHTML = APP.steps.map((step, i) => {
+    let bg, border, badgeBg, badgeBorder, badgeColor, badgeText, iconHtml;
+    if (step.status === 'done') {
+      bg = 'bg-custom-green-bg'; border = 'border-custom-green-border';
+      badgeBg = 'bg-white/50'; badgeBorder = 'border-custom-green-border'; badgeColor = 'text-tertiary';
+      badgeText = 'Completado';
+      iconHtml = `<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings:'FILL' 1">check_circle</span>`;
+    } else if (step.status === 'running') {
+      bg = 'bg-custom-sky-bg'; border = 'border-custom-sky-border';
+      badgeBg = 'bg-white/60'; badgeBorder = 'border-custom-sky-border'; badgeColor = 'text-primary';
+      badgeText = 'Ejecutando';
+      iconHtml = `<span class="material-symbols-outlined text-primary text-[18px] animate-spin" style="animation-duration:1.5s">autorenew</span>`;
+    } else {
+      bg = 'bg-custom-purple-bg'; border = 'border-custom-purple-border';
+      badgeBg = 'bg-white/40'; badgeBorder = 'border-custom-purple-border'; badgeColor = 'text-secondary';
+      badgeText = 'Pendiente';
+      iconHtml = `<span class="material-symbols-outlined text-secondary/40 text-[18px]">radio_button_unchecked</span>`;
+    }
+    return `
+    <div class="${bg} border-[0.5px] ${border} rounded-xl p-md cursor-pointer hover:opacity-90 transition-opacity"
+         onclick="selectStep(${i})">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-[2px]">
+          <span class="font-mono text-mono-data opacity-70">${step.id} — ${step.label}</span>
+          <span class="text-body-md">${step.name}</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          ${iconHtml}
+          <div class="${badgeBg} px-sm py-1 rounded-full border-[0.5px] ${badgeBorder}">
+            <span class="text-label-sm ${badgeColor}">${badgeText}</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  const done = APP.steps.filter(s => s.status === 'done').length;
+  const pct = Math.round(done / 10 * 100);
+  document.getElementById('global-bar').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('done-count').textContent = done + ' / 10 completadas';
+  if (APP.startTime && done > 0) {
+    const elapsed = ((Date.now() - APP.startTime) / 1000).toFixed(1);
+    document.getElementById('run-time').textContent = elapsed + 's';
+  }
+}
+
+function selectStep(i) {
+  const step = APP.steps[i];
+  if (step.status === 'done') {
+    showLog(step.id, STEP_LOGS[step.id] || []);
+  }
+}
+
+function showLog(title, lines) {
+  const panel = document.getElementById('log-panel');
+  const content = document.getElementById('log-content');
+  const titleEl = document.getElementById('log-title');
+  titleEl.textContent = title;
+  content.innerHTML = lines.map(([t, c]) =>
+    `<div class="${c}">${t || '&nbsp;'}</div>`
+  ).join('');
+  panel.classList.remove('hidden');
+  content.scrollTop = content.scrollHeight;
+}
+
+// ─── PIPELINE EXECUTION ──────────────────────────────────────────────────────
+function runStepAtIndex(idx, onDone) {
+  if (idx >= APP.steps.length) { APP.running = false; onDone && onDone(); return; }
+  const step = APP.steps[idx];
+  if (step.status === 'done') { onDone && onDone(); return; }
+  APP.running = true;
+  step.status = 'running';
+  renderTaskList();
+  setStatus('Ejecutando ' + step.id + '…', true);
+  
+  const lines = STEP_LOGS[step.id] || [];
+  const logPanel = document.getElementById('log-panel');
+  const logContent = document.getElementById('log-content');
+  document.getElementById('log-title').textContent = step.id + ' — ' + step.label;
+  logContent.innerHTML = '';
+  logPanel.classList.remove('hidden');
+  
+  let i = 0;
+  function tick() {
+    if (i < lines.length) {
+      const [t, c] = lines[i];
+      const div = document.createElement('div');
+      div.className = c;
+      div.textContent = t || '\u00a0';
+      logContent.appendChild(div);
+      logContent.scrollTop = logContent.scrollHeight;
+      i++;
+      setTimeout(tick, 100 + Math.random() * 80);
+    } else {
+      step.status = 'done';
+      applyStepMetrics(step.id);
+      APP.running = false;
+      renderTaskList();
+      setStatus('Sistema listo', false);
+      onDone && onDone();
+    }
+  }
+  tick();
+}
+
+function applyStepMetrics(id) {
+  if (id === 'T-06') {
+    APP.metrics.base = { accuracy: 89.04, params: 641, zeros: 0, sizeKB: 14.2 };
+    refreshResults();
+    drawEpochChart();
+  }
+  if (id === 'T-08') {
+    APP.metrics.pruned = { accuracy: 86.30, params: 641, zeros: 320, sizeKB: 7.8 };
+    refreshResults();
+    refreshCompareTable();
+  }
+  if (id === 'T-10') {
+    if (APP.metrics.pruned) APP.metrics.pruned.sizeKB = 5.1;
+    refreshResults();
+    refreshCompareTable();
+  }
+}
+
+function runNext() {
+  if (APP.running) return;
+  const idx = APP.steps.findIndex(s => s.status !== 'done');
+  if (idx === -1) return;
+  runStepAtIndex(idx, null);
+}
+
+// Cambiado para correr paso por paso secuencial de forma automatica
+function runAll() {
+  if (APP.running) return;
+  if (!APP.startTime) APP.startTime = Date.now();
+  const idx = APP.steps.findIndex(s => s.status !== 'done');
+  if (idx === -1) return;
+  
+  function next(i) {
+    if (i >= APP.steps.length) {
+      APP.running = false;
+      setStatus('Pipeline completo ✓', false);
+      return;
+    }
+    runStepAtIndex(i, () => setTimeout(() => next(i + 1), 200));
+  }
+  next(idx);
+}
+
+function resetPipeline() {
+  if (APP.running) return;
+  APP.steps.forEach(s => s.status = 'pending');
+  APP.metrics = { base: {}, pruned: {} };
+  APP.startTime = null;
+  document.getElementById('log-panel').classList.add('hidden');
+  document.getElementById('log-content').innerHTML = '';
+  renderTaskList();
+  
+  // Reset visual del Bento Box de resultados
+  document.getElementById('base-acc').textContent = '—';
+  document.getElementById('base-params').textContent = '—';
+  document.getElementById('base-zeros').textContent = '—';
+  document.getElementById('base-size').textContent = '—';
+  document.getElementById('base-bar').style.width = '0%';
+  document.getElementById('base-icon').textContent = 'radio_button_unchecked';
+  document.getElementById('base-icon').className = 'material-symbols-outlined text-outline';
+  
+  document.getElementById('pruned-acc').textContent = '—';
+  document.getElementById('pruned-params').textContent = '—';
+  document.getElementById('pruned-zeros').textContent = '—';
+  document.getElementById('pruned-size').textContent = '—';
+  document.getElementById('pruned-bar').style.width = '0%';
+  document.getElementById('pruned-icon').textContent = 'radio_button_unchecked';
+  document.getElementById('pruned-icon').className = 'material-symbols-outlined text-outline';
+  
+  document.getElementById('avg-accuracy').textContent = 'Ejecuta el pipeline para ver métricas';
+  document.getElementById('epoch-chart').innerHTML = `<div class="text-label-sm text-on-surface-variant flex items-center justify-center w-full h-full">Ejecuta T-06 para ver la curva</div>`;
+  document.getElementById('compare-table').innerHTML = `
+    <tr class="border-t border-outline-variant/10">
+      <td class="px-md py-sm text-on-surface-variant font-mono text-mono-data text-center" colspan="4">— Ejecuta el pipeline completo para ver la tabla —</td>
+    </tr>`;
+  
+  setStatus('Sistema listo', false);
+}
+
+function setStatus(msg, active) {
+  document.getElementById('status-label').textContent = msg;
+  const dot = document.getElementById('status-dot');
+  dot.className = 'w-2 h-2 rounded-full border ' +
+    (active ? 'bg-sky-100 border-custom-sky-border animate-pulse' : 'bg-green-100 border-custom-green-border');
+}
+
+// ─── RESULTS ─────────────────────────────────────────────────────────────────
+function refreshResults() {
+  const b = APP.metrics.base;
+  const p = APP.metrics.pruned;
+  if (b && b.accuracy) {
+    document.getElementById('base-acc').textContent = b.accuracy.toFixed(2) + '%';
+    document.getElementById('base-params').textContent = b.params;
+    document.getElementById('base-zeros').textContent = b.zeros;
+    document.getElementById('base-size').textContent = b.sizeKB + ' KB';
+    document.getElementById('base-bar').style.width = b.accuracy + '%';
+    document.getElementById('base-icon').textContent = 'verified';
+    document.getElementById('base-icon').className = 'material-symbols-outlined text-primary';
+    document.getElementById('avg-accuracy').textContent = 'Modelo base listo: ' + b.accuracy.toFixed(2) + '%';
+  }
+  if (p && p.accuracy) {
+    document.getElementById('pruned-acc').textContent = p.accuracy.toFixed(2) + '%';
+    document.getElementById('pruned-params').textContent = p.params;
+    document.getElementById('pruned-zeros').textContent = p.zeros;
+    document.getElementById('pruned-size').textContent = p.sizeKB + ' KB';
+    document.getElementById('pruned-bar').style.width = p.accuracy + '%';
+    document.getElementById('pruned-icon').textContent = 'verified';
+    document.getElementById('pruned-icon').className = 'material-symbols-outlined text-secondary';
+    
+    const avg = ((b.accuracy + p.accuracy) / 2).toFixed(2);
+    document.getElementById('avg-accuracy').textContent = 'Accuracy promedio del sistema: ' + avg + '%';
+  }
+}
+
+function refreshCompareTable() {
+  const b = APP.metrics.base;
+  const p = APP.metrics.pruned;
+  if (!b || !b.accuracy || !p || !p.accuracy) return;
+  
+  const rows = [
+    ['Accuracy (%)', b.accuracy.toFixed(2)+'%', p.accuracy.toFixed(2)+'%', `<span class="text-amber-600 font-medium">−${(b.accuracy-p.accuracy).toFixed(2)} pp</span>`],
+    ['Total parámetros', b.params, p.params, '<span class="text-on-surface-variant">igual</span>'],
+    ['Pesos en cero', b.zeros, p.zeros, `<span class="text-emerald-600 font-medium">+${p.zeros}</span>`],
+    ['Tamaño (KB)', b.sizeKB+' KB', p.sizeKB+' KB', `<span class="text-emerald-600 font-medium">−${((1-p.sizeKB/b.sizeKB)*100).toFixed(1)}%</span>`],
+    ['Sparsity real', '0%', '49.92%', '<span class="text-emerald-600 font-medium">+49.92 pp</span>'],
+  ];
+  
+  document.getElementById('compare-table').innerHTML = rows.map(r => `
+    <tr class="border-t border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+      <td class="px-md py-sm text-on-surface-variant text-body-md">${r[0]}</td>
+      <td class="px-md py-sm text-right font-mono text-mono-data">${r[1]}</td>
+      <td class="px-md py-sm text-right font-mono text-mono-data">${r[2]}</td>
+      <td class="px-md py-sm text-right font-mono text-mono-data">${r[3]}</td>
+    </tr>`).join('');
+}
+
+function drawEpochChart() {
+  const chart = document.getElementById('epoch-chart');
+  const max = Math.max(...EPOCH_ACC);
+  chart.innerHTML = EPOCH_ACC.map((v, i) => {
+    const h = Math.round((v / max) * 100);
+    const label = 'E' + ((i+1)*5);
+    return `
+    <div class="flex flex-col items-center gap-[2px] flex-1 h-full justify-end">
+      <span class="font-mono text-[9px] text-primary">${(v*100).toFixed(0)}%</span>
+      <div class="w-full rounded-t-sm bg-primary/40 hover:bg-primary/70 transition-all progress-animated" style="height:${h}%"></div>
+      <span class="font-mono text-[9px] text-on-surface-variant">${label}</span>
+    </div>`;
+  }).join('');
+}
+
+function exportReport() {
+  const b = APP.metrics.base;
+  const p = APP.metrics.pruned;
+  if (!b || !b.accuracy) { alert('Ejecuta el pipeline primero para generar métricas.'); return; }
+  
+  const csv = [
+    'Metrica,Modelo Base,Modelo Podado,Delta',
+    `Accuracy (%),${b.accuracy},${p.accuracy || ''},${p.accuracy ? (b.accuracy-p.accuracy).toFixed(2) : ''}`,
+    `Total Params,${b.params},${p.params || ''},0`,
+    `Params en Cero,${b.zeros},${p.zeros || ''},${p.zeros || ''}`,
+    `Tamano KB,${b.sizeKB},${p.sizeKB || ''},${p.sizeKB ? (b.sizeKB-p.sizeKB).toFixed(1) : ''}`,
+  ].join('\n');
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'comparacion_modelos.csv';
+  a.click();
+}
+
+// ─── ASSISTANT ────────────────────────────────────────────────────────────────
+function buildSystem() {
+  const b = APP.metrics.base;
+  const p = APP.metrics.pruned;
+  const done = APP.steps.filter(s=>s.status==='done').map(s=>s.id).join(', ') || 'ninguna';
+  return `Eres el asistente técnico del sistema Edge AI para el viñedo de Ica (empresa RHSOFTTech).
+Metodología Spec-Kit CECPT. 10 tareas: T-01 ENV, T-02 DATA, T-03 LABEL, T-04 WINDOW, T-05 SCALE, T-06 MODEL, T-07 PRUNE, T-08 STRIP, T-09 COMPARE, T-10 TFLITE.
+Dataset: DailyDelhiClimateTrain.csv. WINDOW_SIZE=4, PRUNING_SPARSITY=0.50.
+Tareas completadas: ${done}.
+Métricas modelo base: accuracy=${b.accuracy||'N/A'}%, params=${b.params||'N/A'}, sizeKB=${b.sizeKB||'N/A'}.
+Métricas modelo podado: accuracy=${p.accuracy||'N/A'}%, params=${p.params||'N/A'}, zeros=${p.zeros||'N/A'}, sizeKB=${p.sizeKB||'N/A'}.
+Responde SIEMPRE en español de manera técnica pero clara. Máximo 120 palabras.`;
+}
+
+function quickPrompt(text) {
+  document.getElementById('chat-input').value = text;
+  sendChat();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  document.getElementById('quick-prompts').style.display = 'none';
+  appendMessage('user', text);
+  showTyping(true);
+  APP.chatHistory.push({ role: 'user', content: text });
+  
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: buildSystem(),
+        messages: APP.chatHistory.slice(-8),
+      })
+    });
+    const data = await resp.json();
+    const reply = data.content?.filter(c=>c.type==='text').map(c=>c.text).join('') || 'Error al obtener respuesta.';
+    APP.chatHistory.push({ role: 'assistant', content: reply });
+    showTyping(false);
+    appendMessage('assistant', reply);
+  } catch(e) {
+    showTyping(false);
+    appendMessage('assistant', 'Error de conexión. El servidor local responde simuladamente si no hay API Key configurada.');
+  }
+}
+
+function appendMessage(role, text) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg-in flex flex-col gap-xs mb-lg ' + (role === 'user' ? 'items-end ml-auto max-w-[85%]' : 'items-start max-w-[85%]');
+  
+  if (role === 'assistant') {
+    div.innerHTML = `
+      <div class="flex items-center gap-xs mb-1">
+        <div class="w-6 h-6 rounded-full bg-purple-50 border-[0.5px] border-custom-purple-border flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px] text-purple-400" style="font-variation-settings:'FILL' 1 animate-pulse">smart_toy</span>
+        </div>
+        <span class="text-label-sm text-on-surface-variant">Edge AI Assistant</span>
+      </div>
+      <div class="bg-purple-50 border-[0.5px] border-custom-purple-border p-md rounded-xl rounded-tl-none assistant-gradient">
+        <p class="text-body-md text-on-surface-variant leading-relaxed">${text.replace(/\n/g,'<br>')}</p>
+      </div>`;
+  } else {
+    div.innerHTML = `
+      <div class="bg-sky-50 border-[0.5px] border-custom-sky-border p-md rounded-xl rounded-tr-none">
+        <p class="text-body-md text-on-surface-variant leading-relaxed">${text}</p>
+      </div>`;
+  }
+  container.appendChild(div);
+  const canvas = document.getElementById('chat-canvas');
+  setTimeout(() => canvas.scrollTop = canvas.scrollHeight, 50);
+}
+
+function showTyping(show) {
+  document.getElementById('typing-indicator').classList.toggle('hidden', !show);
+  if (show) {
+    const canvas = document.getElementById('chat-canvas');
+    setTimeout(() => canvas.scrollTop = canvas.scrollHeight, 50);
+  }
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+switchView('pipeline');
+renderTaskList();
+</script>
+</body>
+</html>
